@@ -1,0 +1,26 @@
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Set Active State on Navbar
+    const currentPage = window.location.pathname.split("/").pop();
+    const navLinks = document.querySelectorAll(".nav-link");
+    
+    navLinks.forEach(link => {
+        if (link.getAttribute("href") === currentPage || (currentPage === "" && link.getAttribute("href") === "index.html")) {
+            link.classList.add("text-amber-500");
+            link.classList.remove("text-gray-100");
+        }
+    });
+
+    // 2. Form Validation & On-Page Confirmation
+    const contactForm = document.getElementById("contactForm");
+    const successMessage = document.getElementById("successMessage");
+
+    if (contactForm && successMessage) {
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault(); // Prevent page reload
+            
+            // Hide the form and show the success message
+            contactForm.style.display = "none";
+            successMessage.classList.remove("hidden");
+        });
+    }
+});
